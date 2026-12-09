@@ -91,8 +91,8 @@ html_extra_path = ["_img"]
 html_logo = "_static/logo.png"
 html_css_files = ["css/custom.css"]
 html_js_files = [
-    "https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js",
-    "hideTop.js"
+    "hideTop.js",
+    "mermaid-reset.js",
 ]
 html_context = {"default_mode": "light", "logo": "_static/logo.png"}
 
@@ -145,12 +145,13 @@ images_config = {
 # -- Mermaid configuration -----------------------------------------------------
 # Configuration for sphinxcontrib-mermaid
 mermaid_output_format = "raw"  # Use 'raw' for HTML, 'png' or 'svg' for other formats
-mermaid_cmd_shell = True
+mermaid_cmd_shell = "bash"
 mermaid_pdfcrop = ""
-mermaid_version = "11.4.0"   # Match the version loaded via CDN
+mermaid_version = "11.4.0"
+mermaid_js_priority = 400  # Load D3 before RequireJS so it exposes the global used for zoom.
 
-# Disable extension's built-in zoom to avoid conflicts
-mermaid_d3_zoom = True       # We'll implement our own zoom
+# Enable the extension's built-in zoom.
+mermaid_d3_zoom = True
 
 # Mermaid initialization with D3 module import for zoom support
 mermaid_init_js = """
