@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430">
+  <defs>
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="430" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="36" y="42" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">From Capture to Verification: End-to-End Flow</text>
+  <text x="36" y="64" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" fill="#475569">All cryptographic plumbing runs in the background across three user-facing stages</text>
+
+  <!-- STAGE 1 -->
+  <rect x="36" y="88" width="282" height="294" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 36 100 Q 36 88 48 88 L 306 88 Q 318 88 318 100 L 318 140 L 36 140 Z" fill="#eff6ff"/>
+  <line x1="36" y1="140" x2="318" y2="140" stroke="#bfdbfe" stroke-width="1"/>
+  <circle cx="62" cy="114" r="13" fill="#2563eb"/>
+  <text x="62" y="119" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1</text>
+  <text x="84" y="111" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">Capture &amp; Attest</text>
+  <text x="84" y="128" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#2563eb">On-Device · Offline-Capable</text>
+
+  <rect x="52" y="156" width="250" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="64" y="175" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Take Photo in Proofmode</text>
+  <text x="64" y="192" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">Gathers proof artifacts &amp; embeds</text>
+  <text x="64" y="205" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">C2PA provenance into the proofset</text>
+
+  <rect x="52" y="228" width="250" height="58" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="64" y="247" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#9a3412">Compute Local CID Manifest</text>
+  <text x="64" y="264" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#7c2d12">Rust (<tspan font-family="DejaVu Sans Mono, monospace" font-size="10">android-cid-lib</tspan>) hashes media</text>
+  <text x="64" y="277" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#7c2d12">&amp; UnixFS directory fully offline</text>
+
+  <rect x="52" y="300" width="250" height="66" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="64" y="319" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#115e59">Sign Location Attestation</text>
+  <text x="64" y="336" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#134e4a">Dart builds payload; Privy EOA binds</text>
+  <text x="64" y="350" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#134e4a">coords, timestamp &amp; CID to wallet</text>
+
+  <line x1="320" y1="235" x2="346" y2="235" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-flow)"/>
+
+  <!-- STAGE 2 -->
+  <rect x="349" y="88" width="282" height="294" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+  <path d="M 349 100 Q 349 88 361 88 L 619 88 Q 631 88 631 100 L 631 140 L 349 140 Z" fill="#eef2ff"/>
+  <line x1="349" y1="140" x2="631" y2="140" stroke="#c7d2fe" stroke-width="1"/>
+  <circle cx="375" cy="114" r="13" fill="#4f46e5"/>
+  <text x="375" y="119" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2</text>
+  <text x="397" y="111" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#1e1b4b">Sync &amp; Inspect on EAS</text>
+  <text x="397" y="128" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#4f46e5">Decentralized Public Layer</text>
+
+  <rect x="365" y="156" width="250" height="100" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="377" y="176" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#4c1d95">Anchor Claim on EAS</text>
+  <text x="377" y="195" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#334155">• ZeroDev sponsors gas (ERC-4337)</text>
+  <text x="377" y="211" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#334155">• EIP-7702 preserves user's wallet</text>
+  <text x="377" y="227" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#334155">• Public receipt: signer, time, coords</text>
+  <text x="377" y="243" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#5b21b6">  + top-level proofset CID</text>
+
+  <rect x="365" y="270" width="250" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="377" y="290" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Pin Proofset to IPFS / Filecoin</text>
+  <text x="377" y="309" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">• Content-addressed storage via CID</text>
+  <text x="377" y="325" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">• Resilient, no central host needed</text>
+  <text x="377" y="341" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">• Auto-sync or manual upload</text>
+
+  <line x1="633" y1="235" x2="659" y2="235" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-flow)"/>
+
+  <!-- STAGE 3 -->
+  <rect x="662" y="88" width="282" height="294" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 662 100 Q 662 88 674 88 L 932 88 Q 944 88 944 100 L 944 140 L 662 140 Z" fill="#ecfdf5"/>
+  <line x1="662" y1="140" x2="944" y2="140" stroke="#a7f3d0" stroke-width="1"/>
+  <circle cx="688" cy="114" r="13" fill="#059669"/>
+  <text x="688" y="119" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3</text>
+  <text x="710" y="111" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#065f46">Verify on ProofCheck</text>
+  <text x="710" y="128" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#059669">Independent Third-Party Audit</text>
+
+  <rect x="678" y="156" width="250" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="690" y="176" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Query &amp; Discover</text>
+  <text x="690" y="195" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">• Inspect claim directly on EAS</text>
+  <text x="690" y="211" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">• Index by area, time &amp; wallet via</text>
+  <text x="690" y="227" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#475569">  <tspan font-family="DejaVu Sans Mono, monospace" font-size="10">geo-index</tspan> or standard GIS tools</text>
+
+  <rect x="678" y="262" width="250" height="104" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="690" y="282" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Verify at check.proofmode.org</text>
+  <text x="690" y="301" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#064e3b">• Pass bare CID, proofset, or</text>
+  <text x="690" y="316" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#064e3b">  captured media with C2PA data</text>
+  <text x="690" y="334" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#064e3b">• Confirms unaltered pixels, device</text>
+  <text x="690" y="349" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#047857">  signatures &amp; exact CID match</text>
+
+  <text x="490" y="409" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#64748b">Offline capture works in airplane mode; background sync handles wallet delegation checks and retries once connectivity returns.</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 545">
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="545" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="36" y="42" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Location Claim vs. Location Stamp: Linked by Content ID</text>
+  <text x="36" y="64" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" fill="#475569">Separating lightweight spatial assertions from heavy media evidence keeps verification fast and open</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="36" y="88" width="400" height="390" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+  <path d="M 36 100 Q 36 88 48 88 L 424 88 Q 436 88 436 100 L 436 144 L 36 144 Z" fill="#eef2ff"/>
+  <line x1="36" y1="144" x2="436" y2="144" stroke="#c7d2fe" stroke-width="1"/>
+  <rect x="54" y="100" width="96" height="20" rx="10" fill="#4f46e5"/>
+  <text x="102" y="114" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">LIGHTWEIGHT</text>
+  <text x="160" y="115" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#1e1b4b">Location Claim</text>
+  <text x="54" y="135" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#4338ca">Signed assertion anchored on EAS (or off-chain EIP-712)</text>
+
+  <rect x="54" y="160" width="364" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="68" y="180" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">4 Base Location Protocol Fields</text>
+  <text x="68" y="200" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#334155">lp_version    <tspan fill="#64748b">"1.0.0"</tspan></text>
+  <text x="68" y="218" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#334155">srs           <tspan fill="#64748b">"OGC/1.3/CRS84"</tspan></text>
+  <text x="68" y="236" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#334155">location_type <tspan fill="#64748b">"coordinate-decimal+lon-lat"</tspan></text>
+  <text x="68" y="254" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#334155">location      <tspan fill="#64748b">[-76.94261, 38.98692]</tspan></text>
+
+  <rect x="54" y="286" width="364" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="68" y="306" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Attestation Envelope</text>
+  <text x="68" y="325" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="bold">Attester:</tspan> Privy wallet (<tspan font-family="DejaVu Sans Mono, monospace" font-size="10.5">0x7c4a...9f21</tspan>)</text>
+  <text x="68" y="343" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="bold">Timestamp:</tspan> Anchored block / capture time</text>
+  <text x="68" y="360" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="bold">Signature:</tspan> Cryptographic EIP-712 / EAS receipt</text>
+
+  <rect x="54" y="380" width="364" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="68" y="401" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">Cryptographic Evidence Pointer</text>
+  <text x="68" y="422" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#b45309">proofset_cid: "bafybeigdy...5fbzdi"</text>
+  <text x="68" y="444" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#78350f">Change 1 pixel in the photo → completely different CID</text>
+
+  <!-- CENTER LINKING ARROW -->
+  <line x1="418" y1="420" x2="544" y2="420" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)"/>
+  <rect x="444" y="376" width="90" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="489" y="392" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#92400e">Top-Level</text>
+  <text x="489" y="406" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#92400e">Proofset CID</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="544" y="88" width="400" height="390" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <path d="M 544 100 Q 544 88 556 88 L 932 88 Q 944 88 944 100 L 944 144 L 544 144 Z" fill="#f0fdfa"/>
+  <line x1="544" y1="144" x2="944" y2="144" stroke="#99f6e4" stroke-width="1"/>
+  <rect x="562" y="100" width="84" height="20" rx="10" fill="#0d9488"/>
+  <text x="604" y="114" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">EVIDENCE</text>
+  <text x="656" y="115" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#115e59">Location Stamp (Proofset)</text>
+  <text x="562" y="135" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#0f766e">Stored locally on-device or pinned to IPFS / Filecoin</text>
+
+  <rect x="562" y="160" width="364" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="576" y="180" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Captured Media + C2PA Manifest</text>
+  <text x="576" y="200" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">Original photo/video with embedded Content Credentials</text>
+
+  <rect x="562" y="232" width="364" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="576" y="252" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Device &amp; Notary Proof Artifacts</text>
+  <text x="576" y="274" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-family="DejaVu Sans Mono, monospace" font-size="10.5">.proof.json/.csv</tspan>: GPS, network, camera, device</text>
+  <text x="576" y="296" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-family="DejaVu Sans Mono, monospace" font-size="10.5">.asc</tspan>: OpenPGP signatures for media &amp; metadata</text>
+  <text x="576" y="318" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="bold">Play Integrity</tspan>: Hardware &amp; device integrity check</text>
+  <text x="576" y="340" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="bold">Notaries</tspan>: OpenTimestamps (<tspan font-family="DejaVu Sans Mono, monospace" font-size="10.5">.ots</tspan>) &amp; Nostr receipts</text>
+
+  <rect x="562" y="380" width="364" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="576" y="401" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">Local CID Manifest (.json) · Offline via Rust</text>
+  <text x="576" y="422" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#78350f">• Media CID + every individual proof artifact CID</text>
+  <text x="576" y="443" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="bold" fill="#b45309">• UnixFS root hash = Top-Level Proofset CID</text>
+
+  <rect x="36" y="496" width="908" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="490" y="516" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11.5" fill="#334155"><tspan font-weight="bold" fill="#0f172a">Two-step audit:</tspan> Inspect the lightweight Location Claim first (EAS / GIS) → fetch &amp; verify the Location Stamp by CID on demand.</text>
+</svg>

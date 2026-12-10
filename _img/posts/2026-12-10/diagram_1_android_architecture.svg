@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 570">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="570" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="36" y="40" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Proofmode for Android: Multi-Runtime Architecture</text>
+  <text x="36" y="62" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12" fill="#475569">Presentation-Domain-Data split across native Kotlin, headless Dart, and offline Rust</text>
+
+  <!-- TOP CONTAINER: KOTLIN -->
+  <rect x="36" y="84" width="908" height="198" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.75"/>
+  <path d="M 36 96 Q 36 84 48 84 L 932 84 Q 944 84 944 96 L 944 124 L 36 124 Z" fill="#eff6ff"/>
+  <line x1="36" y1="124" x2="944" y2="124" stroke="#bfdbfe" stroke-width="1"/>
+  <rect x="52" y="94" width="64" height="20" rx="10" fill="#2563eb"/>
+  <text x="84" y="108" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#ffffff">KOTLIN</text>
+  <text x="128" y="109" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#1e3a8a">Proofmode Android App: Presentation &amp; Data Layers</text>
+  <text x="928" y="108" text-anchor="end" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#2563eb">Owns UI, storage &amp; private keys</text>
+
+  <!-- Kotlin Inner Card 1 -->
+  <rect x="54" y="142" width="278" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="68" y="165" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Camera &amp; Sensor Capture</text>
+  <text x="68" y="186" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Media capture + embedded C2PA</text>
+  <text x="68" y="204" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• GPS, network &amp; device telemetry</text>
+  <text x="68" y="222" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• PGP, Play Integrity, OTS &amp; Nostr</text>
+  <text x="68" y="246" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#2563eb">Presentation Layer</text>
+
+  <!-- Kotlin Inner Card 2 -->
+  <rect x="351" y="142" width="278" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="365" y="165" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Local Storage &amp; Sync Queue</text>
+  <text x="365" y="186" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Offline-first proofset bundles</text>
+  <text x="365" y="204" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Local CID JSON manifests</text>
+  <text x="365" y="222" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Background sync &amp; retry paths</text>
+  <text x="365" y="246" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#2563eb">Data Layer</text>
+
+  <!-- Kotlin Inner Card 3 -->
+  <rect x="648" y="142" width="278" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="662" y="165" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Identity &amp; On-Chain Client</text>
+  <text x="662" y="186" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Privy SDK (non-custodial EOA)</text>
+  <text x="662" y="204" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• Private keys stay in native Android</text>
+  <text x="662" y="222" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#475569">• ZeroDev client (EIP-7702 / 4337)</text>
+  <text x="662" y="246" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#2563eb">Signing &amp; Transport</text>
+
+  <!-- BRIDGES -->
+  <line x1="258" y1="286" x2="258" y2="352" stroke="#0d9488" stroke-width="2.2" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <rect x="86" y="303" width="344" height="32" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="258" y="323" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#0f766e">MethodChannel Bridge (capture ↔ payload)</text>
+
+  <line x1="722" y1="286" x2="722" y2="352" stroke="#c2410c" stroke-width="2.2" marker-start="url(#arr-rust)" marker-end="url(#arr-rust)"/>
+  <rect x="556" y="303" width="332" height="32" rx="16" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="722" y="323" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold" fill="#9a3412">UniFFI Bindings (files ↔ CID manifest)</text>
+
+  <!-- BOTTOM LEFT: DART -->
+  <rect x="36" y="356" width="444" height="178" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="1.75"/>
+  <path d="M 36 368 Q 36 356 48 356 L 468 356 Q 480 356 480 368 L 480 396 L 36 396 Z" fill="#f0fdfa"/>
+  <line x1="36" y1="396" x2="480" y2="396" stroke="#99f6e4" stroke-width="1"/>
+  <rect x="52" y="366" width="52" height="20" rx="10" fill="#0d9488"/>
+  <text x="78" y="380" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#ffffff">DART</text>
+  <text x="114" y="381" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#115e59">Headless FlutterEngine: Domain Layer</text>
+
+  <rect x="54" y="410" width="408" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="68" y="432" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold" fill="#0f766e">location_protocol</text>
+  <text x="204" y="432" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#64748b">(pure Dart, UI-free service)</text>
+  <text x="68" y="454" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Prepends 4 required base LP fields to custom schema</text>
+  <text x="68" y="474" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Validates payload fields &amp; canonical geometry rules</text>
+  <text x="68" y="494" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Encodes Ethereum ABI &amp; builds EIP-712 / EAS records</text>
+
+  <!-- BOTTOM RIGHT: RUST -->
+  <rect x="500" y="356" width="444" height="178" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="1.75"/>
+  <path d="M 500 368 Q 500 356 512 356 L 932 356 Q 944 356 944 368 L 944 396 L 500 396 Z" fill="#fff7ed"/>
+  <line x1="500" y1="396" x2="944" y2="396" stroke="#fed7aa" stroke-width="1"/>
+  <rect x="516" y="366" width="52" height="20" rx="10" fill="#c2410c"/>
+  <text x="542" y="380" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#ffffff">RUST</text>
+  <text x="578" y="381" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#7c2d12">Native Shared Library: Offline Hashing</text>
+
+  <rect x="518" y="410" width="408" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="532" y="432" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold" fill="#9a3412">android-cid-lib</text>
+  <text x="652" y="432" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#64748b">(built on rust-unixfs)</text>
+  <text x="532" y="454" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Chunks media &amp; artifacts locally with no network</text>
+  <text x="532" y="474" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Hashes UnixFS directory structure directly on-device</text>
+  <text x="532" y="494" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="11" fill="#334155">• Emits media, per-artifact &amp; top-level proofset CIDs</text>
+
+  <text x="490" y="555" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10.5" fill="#64748b">Both Dart and Rust modules stay isolated from UI and storage, enabling reuse across iOS, CLI, and backend tools.</text>
+</svg>
