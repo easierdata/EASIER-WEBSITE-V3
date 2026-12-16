@@ -151,7 +151,7 @@ Every Location Claim needs a signer so others can check *who* made it. Proofmode
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
-<a href="/posts/2026-12-14/05_wallet_connected.png" title="Click to expand"><img src="/posts/2026-12-14/05_wallet_connected.png" alt="Wallet Settings after sign-in, showing the wallet address with a copy icon, a Disconnect button, Network set to Sepolia Testnet, and Sponsor transactions switched on." /></a>
+<a href="/posts/2026-12-14/05_wallet_connected.png" title="Click to expand"><img src="/posts/2026-12-14/05_wallet_connected.png" alt="Wallet Settings after sign-in, showing Wallet addr 0x06ab…7a1d with a copy icon, a Disconnect button, Network set to Sepolia Testnet, View Transactions and View EAS Attestations buttons, and Sponsor transactions switched on." /></a>
 </div>
 <figcaption><p>Wallet Settings after sign-in, with your wallet address, <strong>Sepolia Testnet</strong> selected, and <strong>Sponsor transactions</strong> on. <em>(Click to expand.)</em></p></figcaption>
 </figure>
@@ -221,8 +221,9 @@ A Location Claim references your proofset's CID. For anyone to retrieve the proo
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
 <a href="/posts/2026-12-14/09_auto_sync_filebase.png" title="Click to expand"><img src="/posts/2026-12-14/09_auto_sync_filebase.png" alt="The Auto Sync screen with empty Access Key, Secret Key, Bucket Name, and IPFS Bearer Token fields, and the Automatic uploads and Include media toggles switched off." /></a>
+<a href="/posts/2026-12-14/09b_auto_sync_connected.png" title="Click to expand"><img src="/posts/2026-12-14/09b_auto_sync_connected.png" alt="The Auto Sync screen with a masked IPFS Bearer Token entered, Bucket Name left empty, Automatic uploads and Include media switched on, and the message 'IPFS connection test successful!' above the TEST CONNECTION button." /></a>
 </div>
-<figcaption><p>The <strong>Auto Sync</strong> screen before setup. Paste your token into <strong>IPFS Bearer Token</strong>; the upload toggles unlock once the connection test passes. <em>(Click to expand.)</em></p></figcaption>
+<figcaption><p>The <strong>Auto Sync</strong> screen before setup (left), and after pasting the token into <strong>IPFS Bearer Token</strong> and passing <strong>TEST CONNECTION</strong> (right), which unlocks the upload toggles. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
 ## Part B: Capture Verifiable Media
@@ -254,9 +255,9 @@ Proofmode keeps your proofset on the device, so you can retry any of these from 
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
-<a href="/posts/2026-12-14/10_proof_detail_rows.png" title="Click to expand"><img src="/posts/2026-12-14/10_proof_detail_rows.png" alt="A captured photo's details panel listing Published to Nostr relays, CID Manifest, Off-chain Location Attestation, Proof Generated, and File Hash SHA256." /></a>
+<a href="/posts/2026-12-14/10_proof_detail_rows.png" title="Click to expand"><img src="/posts/2026-12-14/10_proof_detail_rows.png" alt="A captured photo's details panel listing the CID Manifest, Off-chain Location Attestation, On-chain Location Attestation, and Filebase Uploads rows, with links to view the proofset and the uploaded media." /></a>
 </div>
-<figcaption><p>A photo's <strong>ⓘ</strong> details, with the <strong>CID Manifest</strong> and <strong>Off-chain Location Attestation</strong> rows. <em>(Click to expand.)</em></p></figcaption>
+<figcaption><p>A photo's <strong>ⓘ</strong> details, with the <strong>CID Manifest</strong>, <strong>Off-chain Location Attestation</strong>, <strong>On-chain Location Attestation</strong>, and <strong>Filebase Uploads</strong> rows. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
 ### Step 8: Take Full Control with the Manual Workflow
@@ -267,9 +268,9 @@ When you open a photo, four icons run along the bottom of the screen, from left 
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
-<a href="/posts/2026-12-14/11_proof_action_bar.png" title="Click to expand"><img src="/posts/2026-12-14/11_proof_action_bar.png" alt="A captured photo opened from the gallery, with four icons along the bottom (Share, Filebase upload, On-chain signature, Off-chain signature) and the info icon at the top right." /></a>
+<a href="/posts/2026-12-14/11_proof_action_bar.png" title="Click to expand"><img src="/posts/2026-12-14/11_proof_action_bar.png" alt="The bottom bar of a photo opened from the gallery, with four icons: Share, Filebase upload, On-chain signature, and Off-chain signature." /></a>
 </div>
-<figcaption><p>A photo opened from the gallery. The bottom bar holds <strong>Share</strong>, <strong>Filebase upload</strong>, <strong>On-chain signature</strong>, and <strong>Off-chain signature</strong>; <strong>ⓘ</strong> is at the top right. <em>(Click to expand.)</em></p></figcaption>
+<figcaption><p>A photo opened from the gallery. The bottom bar holds <strong>Share</strong>, <strong>Filebase upload</strong>, <strong>On-chain signature</strong>, and <strong>Off-chain signature</strong>. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
 #### Manually Upload the Proofset to Filebase
@@ -317,8 +318,7 @@ Not every photo belongs on a public ledger. A renter documenting a move-out, or 
 3. The recipient opens [sepolia.easscan.org/tools](https://sepolia.easscan.org/tools){target="_blank" rel="noopener"}. The explorer must match the network selected in Proofmode when the claim was signed. For Sepolia Testnet, that's sepolia.easscan.org.
 4. In **Verify offchain attestation**, they drag and drop the file onto the drop zone.
 
-<!-- VERIFY TODO (V4): replace the Check sentence below with EAS Scan's exact result text from a real run. -->
-**Check:** EAS Scan confirms the signature is valid and shows the signer's wallet address, the Location Protocol coordinates, the capture timestamp, and the referenced proofset CID.
+**Check:** EAS Scan opens an **Offchain Attestation** page marked **Private**. **FROM** shows your wallet address, and **DECODED DATA** lists your **Location**, **Event_timestamp**, **Recipe_payload** (your proofset's root CID) and **Media_data** (the photo's CID).
 
 If anyone alters a single digit in the coordinates, swaps the proofset CID, or edits the timestamp inside that file, the signature check fails.
 
@@ -329,12 +329,15 @@ Off-chain and on-chain claims carry the same kind of signature. EAS can also tim
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
-<a href="/posts/2026-12-14/12_offchain_attestation.png" title="Click to expand"><img src="/posts/2026-12-14/12_offchain_attestation.png" alt="The Off-chain Location Attestation row expanded in a photo's details, showing the signed JSON record (signer and sig.domain) with Download and Share icons above it." /></a>
+<a href="/posts/2026-12-14/12_offchain_attestation.png" title="Click to expand"><img src="/posts/2026-12-14/12_offchain_attestation.png" alt="The Off-chain Location Attestation row expanded in a photo's details, showing the signed JSON record (signer, and a sig.domain with chainId 11155111 for Sepolia) with Download and Share icons above it." /></a>
 </div>
 <figcaption><p>The expanded <strong>Off-chain Location Attestation</strong>, showing the signed record with the <strong>Download</strong> and <strong>Share</strong> icons. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
-<!-- SCREENSHOT TODO: Verify offchain attestation panel on sepolia.easscan.org/tools after dropping a Proofmode .lp.offchain.json file, with the result, signer address, coordinates, and proofset CID highlighted. -->
+<figure class="align-center post-diagram">
+<a href="/posts/2026-12-14/13_verify_offchain_easscan.png" title="Click to expand"><img src="/posts/2026-12-14/13_verify_offchain_easscan.png" alt="EAS Scan's Verify offchain attestation result on Sepolia: an Offchain Attestation page marked Private, with the UID, created timestamp, schema #4240, the signer's address under FROM, and decoded data for Lp_version, Srs, Location_type, Location, Event_timestamp, Recipe_type, Recipe_payload, Media_type, Media_data, and Memo." /></a>
+<figcaption><p>EAS Scan's <strong>Verify offchain attestation</strong> result for the downloaded file, showing the signer under <strong>FROM</strong> and the decoded Location Protocol fields. <em>(Click to expand.)</em></p></figcaption>
+</figure>
 
 ### 9C. Verify the Underlying Proofset on ProofCheck
 
