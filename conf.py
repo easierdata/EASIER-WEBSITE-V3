@@ -93,6 +93,7 @@ html_css_files = ["css/custom.css"]
 html_js_files = [
     "hideTop.js",
     "mermaid-reset.js",
+    "diagram-lightbox.js",
 ]
 html_context = {"default_mode": "light", "logo": "_static/logo.png"}
 
