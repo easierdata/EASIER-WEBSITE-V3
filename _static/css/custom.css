@@ -325,3 +325,22 @@ figure.post-diagram img {
 body.diagram-lightbox-open {
     overflow: hidden;
 }
+
+/* Blog post app screenshots: phone-sized, optionally side by side */
+figure.post-diagram.post-screens .post-screens-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+figure.post-diagram.post-screens a {
+    flex: 0 1 300px;
+}
+
+figure.post-diagram.post-screens img {
+    max-width: 300px;
+    max-height: 70vh;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
