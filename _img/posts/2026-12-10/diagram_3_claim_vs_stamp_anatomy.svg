@@ -11,8 +11,9 @@
 
   <g transform="translate(0,-22)">
   <!-- LEFT PANEL -->
-  <rect x="36" y="88" width="400" height="368" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+  <rect x="36" y="88" width="400" height="368" rx="12" fill="#ffffff"/>
   <path d="M 36 100 Q 36 88 48 88 L 424 88 Q 436 88 436 100 L 436 144 L 36 144 Z" fill="#eef2ff"/>
+  <rect x="36" y="88" width="400" height="368" rx="12" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
   <line x1="36" y1="144" x2="436" y2="144" stroke="#c7d2fe" stroke-width="1"/>
   <rect x="54" y="100" width="96" height="20" rx="10" fill="#4f46e5"/>
   <text x="102" y="114" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">LIGHTWEIGHT</text>
@@ -43,8 +44,9 @@
   <text x="489" y="406" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" fill="#92400e">Proofset CID</text>
 
   <!-- RIGHT PANEL -->
-  <rect x="544" y="88" width="400" height="368" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="544" y="88" width="400" height="368" rx="12" fill="#ffffff"/>
   <path d="M 544 100 Q 544 88 556 88 L 932 88 Q 944 88 944 100 L 944 144 L 544 144 Z" fill="#f0fdfa"/>
+  <rect x="544" y="88" width="400" height="368" rx="12" fill="none" stroke="#0d9488" stroke-width="1.8"/>
   <line x1="544" y1="144" x2="944" y2="144" stroke="#99f6e4" stroke-width="1"/>
   <rect x="562" y="100" width="84" height="20" rx="10" fill="#0d9488"/>
   <text x="604" y="114" text-anchor="middle" font-family="Google Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">EVIDENCE</text>
