@@ -10,7 +10,6 @@ author: Seth Docherty
 sub_heading: ""
 
 tags:
-  - Easier
 
   - Proofmode
 
@@ -19,6 +18,8 @@ tags:
   - Proofs
 
   - Filecoin
+  
+  - Filebase
 ---
 
 # Adding Open, Verifiable Location to Proofmode for Android
