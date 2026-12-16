@@ -49,7 +49,7 @@ The Dart package was the easy part. Getting it into Proofmode, an offline-first 
 
 <figure class="align-center post-diagram">
 <a href="/posts/2026-12-10/diagram_1_android_architecture.svg" title="Click to expand"><img src="/posts/2026-12-10/diagram_1_android_architecture.svg" alt="Proofmode for Android multi-runtime architecture. Kotlin owns the presentation and data layers, a headless FlutterEngine runs the Dart location_protocol domain layer over a MethodChannel bridge, and a Rust android-cid-lib library computes CIDs offline over UniFFI bindings." /></a>
-<figcaption><p>Proofmode for Android's multi-runtime architecture: Kotlin, Dart, and Rust working together on-device. <em>(Click the diagram to expand it.)</em></p></figcaption>
+<figcaption><p>Proofmode for Android's multi-runtime architecture: Kotlin, Dart, and Rust working together on-device. <em>(Click diagram to expand.)</em></p></figcaption>
 </figure>
 
 Four problems stood in the way, and I had to solve each one without giving up Proofmode's local-first, privacy-first design:
@@ -66,7 +66,7 @@ Four problems stood in the way, and I had to solve each one without giving up Pr
 
 <figure class="align-center post-diagram">
 <a href="/posts/2026-12-10/diagram_2_privy_zerodev_signing_flow.svg" title="Click to expand"><img src="/posts/2026-12-10/diagram_2_privy_zerodev_signing_flow.svg" alt="Sequence diagram of a sponsored on-chain attestation. The Proofmode client checks EIP-7702 delegation, Privy signs the one-time authorization and each UserOperation, ZeroDev's paymaster and bundler submit a Type 4 transaction, and EAS records the attestation with the user's own wallet as attester." /></a>
-<figcaption><p>Sponsored on-chain attestation: Privy handles identity and signing while ZeroDev covers gas, so the user's own wallet address is recorded as the attester. <em>(Click the diagram to expand it.)</em></p></figcaption>
+<figcaption><p>Sponsored on-chain attestation: Privy handles identity and signing while ZeroDev covers gas, so the user's own wallet address is recorded as the attester. <em>(Click diagram to expand.)</em></p></figcaption>
 </figure>
 
 ## Turning Proofsets into Location Stamps with Local CIDs
@@ -81,7 +81,7 @@ That brought up one more blocker: how to reference a proofset inside a Location 
 
 <figure class="align-center post-diagram">
 <a href="/posts/2026-12-10/diagram_3_claim_vs_stamp_anatomy.svg" title="Click to expand"><img src="/posts/2026-12-10/diagram_3_claim_vs_stamp_anatomy.svg" alt="Anatomy of a Location Claim versus a Location Stamp. The lightweight claim holds the four base Location Protocol fields, the attestation envelope, and a proofset CID pointer; the evidence stamp holds the captured media with its C2PA manifest, device and notary proof artifacts, and the local CID manifest." /></a>
-<figcaption><p>A lightweight Location Claim points to the heavier Location Stamp (the proofset) through its top-level CID. <em>(Click the diagram to expand it.)</em></p></figcaption>
+<figcaption><p>A lightweight Location Claim points to the heavier Location Stamp (the proofset) through its top-level CID. <em>(Click diagram to expand.)</em></p></figcaption>
 </figure>
 
 Previously, Proofmode had to upload each proof artifact to Filebase just to get a CID, and that CID was never saved alongside the local proofset. Now Proofmode generates a local CID manifest upfront, with no external service involved. It saves a local JSON manifest containing the CID of the captured media, each individual proof artifact, and a top-level CID representing the entire proofset. If a user later uploads the bundle to IPFS, they can share a specific artifact's CID or hand over the top-level proofset CID so anyone can retrieve and check the whole package. Because that CID is bound inside the on-chain Location Claim, a verifier can check who attested to the coordinates and timestamp before downloading any media.
@@ -115,7 +115,7 @@ For the person holding the phone, none of that is visible. It comes down to thre
 
 <figure class="align-center post-diagram">
 <a href="/posts/2026-12-10/diagram_4_capture_to_verification.svg" title="Click to expand"><img src="/posts/2026-12-10/diagram_4_capture_to_verification.svg" alt="End-to-end flow in three stages. Capture and attest on-device and offline; sync the claim to EAS and pin the proofset to IPFS and Filecoin; then verify independently by querying EAS or geo-index and checking the CID at check.proofmode.org." /></a>
-<figcaption><p>From capture to verification: on-device attestation, public anchoring on EAS and IPFS/Filecoin, and independent third-party verification. <em>(Click the diagram to expand it.)</em></p></figcaption>
+<figcaption><p>From capture to verification: on-device attestation, public anchoring on EAS and IPFS/Filecoin, and independent third-party verification. <em>(Click diagram to expand.)</em></p></figcaption>
 </figure>
 
 ## Why Open, Verifiable Location Matters in Practice
