@@ -32,7 +32,7 @@ That matters whenever someone needs to confirm a photo's place and time without 
 
 **In this guide, we will:**
 
-- **Configure** Proofmode location sharing, Location Protocol attestations, local CID generation, a wallet, sponsored transactions, and Filebase for decentralized backup storage.
+- **Configure** Proofmode location sharing, Location Protocol attestations, local CID generation, a wallet, sponsored transactions, an auto-attest mode, and Filebase for decentralized backup storage.
 - **Capture** media with both the hands-free automatic workflow and the per-observation manual workflow.
 - **Verify** the results on the Ethereum Attestation Service (EAS) explorer, both on-chain and with a downloaded off-chain attestation, and on [ProofCheck](https://check.proofmode.org/){target="_blank" rel="noopener"}.
 
@@ -59,7 +59,7 @@ A **Location Claim** is the signed Location Protocol record: your coordinates, a
 
 A **Location Stamp** is the evidence behind the claim. In Proofmode, that's the **proofset**: your photo plus the proof artifacts collected at capture (GPS, network and device details, PGP signatures, Play Integrity, and notary records).
 
-The photo itself also carries [C2PA Content Credentials](https://opensource.contentauthenticity.org/docs/getting-started/){target="_blank" rel="noopener"}, a signed manifest made of *assertions* (facts about the file, such as how it was created and, with location sharing on, its GPS coordinates) and a *claim* that hashes those assertions and is signed on the device. If the file or any assertion changes, the signature no longer matches. Proofmode for Android is [conformant at C2PA's Assurance Level 1](https://proofmode.org/blog/proofmode-android-conformant){target="_blank" rel="noopener"}, which means verifiers can have more confidence that the software and hardware that signed the claim weren't compromised. Content Credentials show a file is unaltered and who signed it.
+The photo itself also carries [C2PA Content Credentials](https://opensource.contentauthenticity.org/docs/getting-started/){target="_blank" rel="noopener"}, a signed manifest made of *assertions* (facts about the file, such as how it was created and, with location sharing on, its GPS coordinates). Proofmode hashes those assertions and signs the manifest on the device. If the file or any assertion changes, the signature no longer matches. Proofmode for Android is [conformant at C2PA's Assurance Level 1](https://proofmode.org/blog/proofmode-android-conformant){target="_blank" rel="noopener"}, which means verifiers can have more confidence that the software and hardware that signed the manifest weren't compromised.
 
 The Location Claim points to the Location Stamp by the proofset's CID, so a verifier can check who made the claim before downloading any media.
 
@@ -131,7 +131,7 @@ Every Location Claim needs a signer so others can check *who* made it. Proofmode
 4. The first time, a short three-screen guide introduces the wallet. Tap **Next**, **Next**, then **Get Started**. Tick **Don't show this guide again** to skip it next time.
 5. Tap **LOGIN WITH EMAIL** or **LOGIN WITH SMS**.
 6. Enter your email address or phone number and tap **SEND CODE**.
-7. Enter the 6-digit code you receive. Proofmode checks it as soon as the last digit is in. If it doesn't, tap **Verify**.
+7. Enter the 6-digit code you receive. Proofmode checks it as soon as you type the last digit. If nothing happens, tap **Verify**.
 
 **Check:** Wallet Settings shows **Wallet addr: 0x1234…abcd** with a copy icon and a **Disconnect** button. Back on the Location screen, the Wallet Settings row reads **Connected: 0x…**.
 
@@ -204,7 +204,7 @@ If you capture with auto-attest on but no wallet connected, Proofmode shows a **
 A Location Claim references your proofset's CID. For anyone to retrieve the proofset by that CID, a copy needs to live on IPFS, a public network where files are found by their fingerprint instead of a web address. [Filebase](https://filebase.com/){target="_blank" rel="noopener"} is a storage service that keeps that copy online ("pins" it) for you. Proofmode uploads to your own Filebase account, so first we create an upload token.
 
 1. Go to the [Filebase sign-up page](https://console.filebase.com/signup){target="_blank" rel="noopener"} and create an account.
-2. Follow [these instructions](https://filebase.com/docs/ipfs/pinning-service-api#authentication){target="_blank" rel="noopener"} to create an authentication token: open **Access Keys**, then **Choose Bucket to Generate Token**. Tokens belong to one bucket, so [create a bucket](https://filebase.com/docs/get-started/create-a-bucket){target="_blank" rel="noopener"} first if you do not have one.
+2. Create an authentication token by opening **Access Keys**, then **Choose Bucket to Generate Token** ([Filebase's instructions](https://filebase.com/docs/ipfs/pinning-service-api#authentication){target="_blank" rel="noopener"}). Tokens belong to one bucket, so [create a bucket](https://filebase.com/docs/get-started/create-a-bucket){target="_blank" rel="noopener"} first if you do not have one.
 3. In Proofmode, return to the Settings grid and tap **AUTO SYNC**.
 4. Copy the token from Filebase and paste it into **IPFS Bearer Token**. Leave the S3 fields (**Access Key**, **Secret Key**, **Bucket Name**) empty.
 5. Tap **TEST CONNECTION**.
@@ -235,9 +235,9 @@ If you chose an auto-attest mode in Step 5 and left **Automatic uploads** on in 
 
 Behind the scenes, Proofmode runs a four-part sequence without an extra tap:
 
-1. **Assembles the proofset (Location Stamp):** Collects your photo, GPS coordinates, device sensor signals, PGP signatures, Play Integrity data, and notary proofs into a local bundle.
+1. **Assembles the proofset (Location Stamp):** Collects your photo, GPS coordinates, network and device details, PGP signatures, Play Integrity data, and notary records into a local bundle.
 2. **Generates the Local CID Manifest:** Hashes the media and proof files on the device to produce the proofset's root CID.
-3. **Signs the Location Claim:** Signs the Location Protocol payload binding your coordinates, timestamp, and proofset CID to your wallet address, then saves it locally, publishes it on-chain, or both, depending on your mode.
+3. **Signs the Location Claim:** Signs the claim with your wallet, then saves it locally, publishes it on-chain, or both, depending on your mode.
 4. **Syncs to IPFS:** Uploads the proofset to Filebase so anyone with the CID can retrieve and check the bundle.
 
 **Troubleshooting: Attestation or Upload Did Not Complete?**
@@ -295,9 +295,9 @@ One caveat: a photo's coordinates are recorded when Proofmode signs its Content 
 
 ## Part C: Inspect and Verify Your Results
 
-Creating a verifiable record only matters if someone else can check it without trusting you or installing Proofmode. Here is how to verify all three layers of what you just created: an on-chain EAS record, a downloaded off-chain EAS attestation, and the underlying proofset on ProofCheck.
+Creating a verifiable record only matters if someone else can check it without trusting you or installing Proofmode. Here is how to verify all three layers of what you just created: an on-chain EAS record, a downloaded off-chain EAS attestation, and the photo itself on ProofCheck.
 
-### 9A. Inspect an On-Chain Attestation on the EAS Explorer
+### Step 9A: Inspect an On-Chain Attestation on the EAS Explorer
 
 If you attested **On-chain** (or **Both**), your Location Claim is recorded on EAS for Sepolia Testnet.
 
@@ -321,13 +321,13 @@ If you attested **On-chain** (or **Both**), your Location Claim is recorded on E
 <figcaption><p>The on-chain Location Claim on EAS Scan, with the signer under <strong>FROM</strong>, the <strong>CREATED</strong> time, and the decoded Location Protocol fields. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
-### 9B. Practical Walkthrough: Export and Verify an Off-Chain Attestation on EAS
+### Step 9B: Export and Verify an Off-Chain Attestation on EAS
 
 Not every photo belongs on a public ledger. A renter documenting a move-out, or a reporter sharing footage with an editor before publication, may want the claim to stay private until they hand it over. An off-chain Location Claim is a signed file that stays on your phone until you share it, and anyone you send it to can check it on EAS.
 
 1. Open the photo, tap **ⓘ**, then tap **Off-chain Location Attestation** to expand the signed record.
 2. Tap the **Download** icon to save the file (named `<hash>.lp.offchain.json`), or the **Share** icon to send it straight to your recipient by email or a messaging app.
-3. The recipient opens [sepolia.easscan.org/tools](https://sepolia.easscan.org/tools){target="_blank" rel="noopener"}. The off-chain file records the network it was signed on, so the recipient opens the matching explorer. For Sepolia Testnet (chain ID 11155111), that's sepolia.easscan.org.
+3. The recipient opens the EAS explorer for the network the file was signed on, which the file records as its chain ID. For Sepolia Testnet (chain ID 11155111), that's [sepolia.easscan.org/tools](https://sepolia.easscan.org/tools){target="_blank" rel="noopener"}.
 4. In **Verify offchain attestation**, they drag and drop the file onto the drop zone.
 
 **Check:** EAS Scan opens an **Offchain Attestation** page marked **Private**. **FROM** shows your wallet address, and **DECODED DATA** lists your **Location**, **Event_timestamp**, **Recipe_payload** (your proofset's root CID) and **Media_data** (the photo's CID).
@@ -351,7 +351,7 @@ Off-chain and on-chain claims carry the same kind of signature. EAS can also tim
 <figcaption><p>EAS Scan's <strong>Verify offchain attestation</strong> result for the downloaded file, showing the signer under <strong>FROM</strong> and the decoded Location Protocol fields. <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
-### 9C. Verify the Photo on ProofCheck
+### Step 9C: Verify the Photo on ProofCheck
 
 An EAS attestation proves *who* made a spatial claim and *which* proofset CID they signed. The final step confirms that the media itself has not been altered.
 
@@ -359,6 +359,8 @@ An EAS attestation proves *who* made a spatial claim and *which* proofset CID th
 2. Open [check.proofmode.org](https://check.proofmode.org/){target="_blank" rel="noopener"} in your browser.
 3. Paste the link into **Or enter a URL or IPFS Content ID** and click **Verify**, or drag and drop the proofset ZIP onto the page. To export the ZIP, open the photo, tap **Share**, and choose **Save Zip**.
 4. Review the verification report. **SHA256 Hash** confirms the file hasn't been altered, and **C2PA Trusted** confirms its Content Credentials check out. The **Metadata Summary** shows where, when, and on which device the photo was taken.
+
+PGP Signed, Proof Data Present and OpenTimestamps stay unchecked when you verify the photo alone, because they come from the proofset. Drop the proofset ZIP onto ProofCheck to check those too.
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
@@ -383,8 +385,8 @@ Take a step back and look at the chain of evidence you just built from a single 
 3. **Decentralized storage on Filebase via IPFS**, so the proofset stays retrievable by its fingerprint rather than a fragile web link.
 4. **A signed Location Claim** on EAS (publicly on-chain or privately off-chain) that binds your coordinates, timestamp, and proofset CID to your own signing identity.
 
-Just as important is what you did not have to do. You never managed private keys for a web3 wallet, paid blockchain network fees, or moved files by hand. Your signing identity stays yours across every claim. Your evidence lives on peer-to-peer storage referenced by content fingerprint rather than a single corporate cloud. And because every claim follows the open [Location Protocol specification](https://spec.decentralizedgeo.org/introduction/overview/){target="_blank" rel="noopener"}, downstream tools like [geo-index](https://github.com/DecentralizedGeo/geo-index){target="_blank" rel="noopener"}, the [Astral API](https://docs.astral.global/api/getting-started){target="_blank" rel="noopener"}, and standard GIS software can discover, query, and map verified captures without downloading gigabytes of photos up front.
+Just as important is what you did not have to do. You never managed private keys for a web3 wallet, paid blockchain network fees, or moved files by hand. Your signing identity stays yours across every claim. Your evidence lives on peer-to-peer storage referenced by content fingerprint rather than a single corporate cloud. And because every claim follows the open [Location Protocol specification](https://spec.decentralizedgeo.org/){target="_blank" rel="noopener"}, downstream tools like [geo-index](https://github.com/DecentralizedGeo/geo-index){target="_blank" rel="noopener"}, the [Astral API](https://docs.astral.global/api-reference/overview){target="_blank" rel="noopener"}, and standard GIS software can discover, query, and map verified captures without downloading gigabytes of photos up front.
 
 ## Up Next in Part 3: Verifiable Biodiversity Observations with iNaturalist
 
-Once your phone can produce tamper-evident media paired with standardized, signed spatial claims, a natural question follows: where can those verified records go next? In **Part 3**, I will walk through the **iNaturalist integration** I built for Proofmode, showing how citizen scientists and field researchers can turn verified Proofmode captures directly into verifiable biodiversity observations without breaking their field workflow.
+Once your phone can produce tamper-evident media paired with standardized, signed spatial claims, a natural question follows: where can those verified records go next? In **Part 3**, I will walk through the **iNaturalist integration** I built for Proofmode, showing how citizen scientists and field researchers can turn Proofmode captures directly into verifiable biodiversity observations without breaking their field workflow.
