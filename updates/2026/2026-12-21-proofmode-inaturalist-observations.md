@@ -176,25 +176,24 @@ If you are signed out, a **Sign in to iNaturalist** dialog appears instead. Tap 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
 <a href="/posts/2026-12-21/06_share_create_observation.png" title="Click to expand"><img src="/posts/2026-12-21/06_share_create_observation.png" alt="Screenshot 06: The share screen with the Create iNaturalist Observation button." /></a>
+<a href="/posts/2026-12-21/07_create_started.png" title="Click to expand"><img src="/posts/2026-12-21/07_create_started.png" alt="Screenshot 07: The share screen showing the Starting iNaturalist observation create message." /></a>
 </div>
-<figcaption><p>The share screen with the <strong>Create iNaturalist Observation</strong> button. <em>(Click to expand.)</em></p></figcaption>
+<figcaption><p>The share screen with the <strong>Create iNaturalist Observation</strong> button (left), and the message Proofmode shows once you tap it (right). <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
 ### Step 6: Track the Upload and Open the Observation
 
-1. Open the photo's **ⓘ** details. An **iNaturalist** section reads *Publishing observation…*
-2. When the observation is ready, Proofmode shows *"iNaturalist observation created"* with an **Open** button. If you were in another app, the message waits for you to come back to Proofmode.
-3. The iNaturalist section now reads **Open observation**. Tap it.
+1. When the observation is ready, usually within a few seconds, Proofmode shows *"iNaturalist observation created"* with an **Open** button. Tap **Open**. If you were in another app, the message waits for you to come back to Proofmode.
+2. To open it later, open the photo's **ⓘ** details. The **iNaturalist** section reads **Open observation**. While an upload is still running, it reads *Publishing observation…* instead.
 
 **Check:** The observation opens in the iNaturalist app, or in your browser if the app isn't installed. It shows your photo, location, and date, a description with your notes and proof links, and the five proof fields under **Observation Fields**.
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
-<a href="/posts/2026-12-21/07_details_publishing.png" title="Click to expand"><img src="/posts/2026-12-21/07_details_publishing.png" alt="Screenshot 07: The proof details screen with the iNaturalist section reading Publishing observation." /></a>
 <a href="/posts/2026-12-21/08_observation_created.png" title="Click to expand"><img src="/posts/2026-12-21/08_observation_created.png" alt="Screenshot 08: The iNaturalist observation created message with an Open button." /></a>
 <a href="/posts/2026-12-21/09_details_open_observation.png" title="Click to expand"><img src="/posts/2026-12-21/09_details_open_observation.png" alt="Screenshot 09: The proof details screen with the iNaturalist section reading Open observation." /></a>
 </div>
-<figcaption><p>Publishing in progress (left), the <strong>iNaturalist observation created</strong> message (middle), and the <strong>Open observation</strong> row once it's ready (right). <em>(Click to expand.)</em></p></figcaption>
+<figcaption><p>The <strong>iNaturalist observation created</strong> message (left), and the <strong>Open observation</strong> row on the details screen (right). <em>(Click to expand.)</em></p></figcaption>
 </figure>
 
 <figure class="align-center post-diagram post-screens">
@@ -229,7 +228,7 @@ iNaturalist can obscure an observation's coordinates, and it does so automatical
 
 ## Part C: Verify an Observation from iNaturalist
 
-A proof link only matters if someone else can follow it. Here's how anyone looking at an observation, whether an identifier, a project curator, or a researcher pulling data from GBIF, can check it without installing Proofmode. I'll use [an observation I published from Proofmode](https://www.inaturalist.org/observations/421235357){target="_blank" rel="noopener"} as the example.
+A proof link only matters if someone else can follow it. Here's how anyone looking at an observation, whether an identifier, a project curator, or a researcher pulling data from GBIF, can check it without installing Proofmode. I'll use [an observation I published from Proofmode](https://www.inaturalist.org/observations/421242320){target="_blank" rel="noopener"} as the example.
 
 ### Step 8: Read the Proof Fields and Links
 
