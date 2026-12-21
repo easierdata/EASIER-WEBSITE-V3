@@ -90,7 +90,7 @@ iNaturalist lets anyone define [observation fields](https://www.inaturalist.org/
 | [proof-set-cid](https://www.inaturalist.org/observation_fields/22323){target="_blank" rel="noopener"} | The IPFS CID of the whole proofset (the root CID) | The local CID manifest |
 | [proof-media-cid](https://www.inaturalist.org/observation_fields/22324){target="_blank" rel="noopener"} | The IPFS CID of the photo itself | The local CID manifest |
 | [proof-media-hash](https://www.inaturalist.org/observation_fields/22325){target="_blank" rel="noopener"} | The SHA-256 hash of the original photo | Proofmode's proof record |
-| [attestation-network](https://www.inaturalist.org/observation_fields/22326){target="_blank" rel="noopener"} | The network the claim was published on, such as *sepolia* | The on-chain attestation record |
+| [attestation-network](https://www.inaturalist.org/observation_fields/22326){target="_blank" rel="noopener"} | The network the claim was published on, such as *optimism-sepolia* | The on-chain attestation record |
 
 Proofmode also sets the observation's location and date from the capture. If you leave **Append proof links** on (Step 3), it adds links to the description for the proofset on IPFS, the claim on EAS Scan, and a ProofCheck report. It doesn't choose a species. You add the identification on iNaturalist, where the community can confirm it.
 
@@ -229,12 +229,7 @@ iNaturalist can obscure an observation's coordinates, and it does so automatical
 
 ## Part C: Verify an Observation from iNaturalist
 
-A proof link only matters if someone else can follow it. Here's how anyone looking at an observation, whether an identifier, a project curator, or a researcher pulling data from GBIF, can check it without installing Proofmode. I'll use my gull as the example.
-
-:::{admonition} Editor note
-:class: warning
-Swap in a fresh observation created with the feature, and keep the gull as the original hand-made example.
-:::
+A proof link only matters if someone else can follow it. Here's how anyone looking at an observation, whether an identifier, a project curator, or a researcher pulling data from GBIF, can check it without installing Proofmode. I'll use [an observation I published from Proofmode](https://www.inaturalist.org/observations/421235357){target="_blank" rel="noopener"} as the example.
 
 ### Step 8: Read the Proof Fields and Links
 
@@ -242,7 +237,7 @@ Swap in a fresh observation created with the feature, and keep the gull as the o
 2. Scroll to **Observation Fields** and find **attestation-uid**, **proof-set-cid**, **proof-media-cid**, **proof-media-hash**, and **attestation-network**.
 3. In the description, find the **proofset-content**, **proof-media**, and **onchain-attestation** links, plus the ProofCheck link.
 
-**Check:** **attestation-network** names the network the claim was published on, such as *sepolia*. A field that reads *none* means that proof wasn't available when the observation was created.
+**Check:** **attestation-network** names the network the claim was published on, such as *optimism-sepolia*. A field that reads *none* means that proof wasn't available when the observation was created.
 
 <figure class="align-center post-diagram">
 <a href="/posts/2026-12-21/11_observation_fields_web.png" title="Click to expand"><img src="/posts/2026-12-21/11_observation_fields_web.png" alt="Screenshot 11: An iNaturalist observation on the web showing the five proof fields under Observation Fields and the proof links in the description." /></a>
@@ -251,7 +246,7 @@ Swap in a fresh observation created with the feature, and keep the gull as the o
 
 ### Step 9: Check the Location Claim on EAS
 
-1. Click the **onchain-attestation** link in the description. It opens the attestation on the EAS explorer for that network, such as [sepolia.easscan.org](https://sepolia.easscan.org/){target="_blank" rel="noopener"}.
+1. Click the **onchain-attestation** link in the description. It opens the attestation on the EAS explorer for that network, such as [optimism-sepolia.easscan.org](https://optimism-sepolia.easscan.org/){target="_blank" rel="noopener"}.
 2. Check that the attestation's UID matches **attestation-uid**.
 3. Under **DECODED DATA**, check that **Recipe_payload** matches **proof-set-cid** and **Media_data** matches **proof-media-cid**.
 4. Compare **Location** with the observation's map and **Event_timestamp** with its date.
