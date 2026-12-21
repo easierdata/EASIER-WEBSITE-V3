@@ -117,22 +117,17 @@ The fields are for searches and software, and the description links are for peop
 
 1. Tap **Connect iNaturalist**. iNaturalist's sign-in page opens in a browser tab.
 2. Sign in to iNaturalist if you aren't already signed in.
-3. Review the request and authorize Proofmode.
+3. Review the request and tap **Authorize**.
 4. Proofmode reopens on its own.
 
-:::{admonition} Editor note
-:class: warning
-Confirm the button label on iNaturalist's authorize page.
-:::
-
-**Check:** The iNaturalist screen shows **Connected** with your iNaturalist username, a **Disconnect** button, and **View My iNaturalist Profile**.
+**Check:** The iNaturalist screen shows your iNaturalist username (such as *@seth273*), a **Disconnect** button, and **View My iNaturalist Profile**.
 
 **Why this matters:** You sign in on iNaturalist's own page, so Proofmode never sees your password. iNaturalist gives Proofmode a token that lets it create observations for you, and Proofmode keeps that token in encrypted storage on your phone. Tapping **Disconnect** revokes it.
 
 <figure class="align-center post-diagram post-screens">
 <div class="post-screens-row">
 <a href="/posts/2026-12-21/03_inat_authorize.png" title="Click to expand"><img src="/posts/2026-12-21/03_inat_authorize.png" alt="Screenshot 03: iNaturalist's authorization page asking to authorize Proofmode." /></a>
-<a href="/posts/2026-12-21/04_inat_connected.png" title="Click to expand"><img src="/posts/2026-12-21/04_inat_connected.png" alt="Screenshot 04: iNaturalist settings showing Connected with a username, a Disconnect button, and View My iNaturalist Profile." /></a>
+<a href="/posts/2026-12-21/04_inat_connected.png" title="Click to expand"><img src="/posts/2026-12-21/04_inat_connected.png" alt="Screenshot 04: iNaturalist settings showing the connected username, a Disconnect button, and View My iNaturalist Profile." /></a>
 </div>
 <figcaption><p>Authorizing Proofmode on iNaturalist (left), and the iNaturalist screen once connected (right). <em>(Click to expand.)</em></p></figcaption>
 </figure>
@@ -275,7 +270,7 @@ Swap in a fresh observation created with the feature, and keep the gull as the o
 1. Click the ProofCheck link in the description. It opens [check.proofmode.org](https://check.proofmode.org/){target="_blank" rel="noopener"} with the photo's IPFS link already filled in.
 2. Review the report.
 
-**Check:** **SHA256 Hash** matches **proof-media-hash**, and **C2PA Trusted** is checked. The **Metadata Summary** shows where, when, and on which device the photo was taken.
+**Check:** **SHA256 Hash** matches **proof-media-hash**, and **C2PA Valid** is checked. The **Metadata Summary** shows where, when, and on which device the photo was taken.
 
 To check the full proofset, including the PGP signatures and notary records, follow the **proofset-content** link, download the bundle, and drop it on ProofCheck, as in [Part 2, Step 9C](https://easierdata.org/updates/2026/2026-12-14-proofmode-location-attestations-tutorial#step-9c-verify-the-photo-on-proofcheck){target="_blank" rel="noopener"}.
 
