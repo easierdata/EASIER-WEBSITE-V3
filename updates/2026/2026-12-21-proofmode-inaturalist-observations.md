@@ -70,15 +70,13 @@ I knew that if Proofmode could create the observation itself, that whole flow co
 
 ### Prerequisites
 
-- **Proofmode for Android with the iNaturalist integration.**
-- **An iNaturalist account.** You can [sign up for free](https://www.inaturalist.org/signup){target="_blank" rel="noopener"}.
-- **The setup from Part 2.** Location sharing, Location Protocol attestation with an auto-attest mode that includes on-chain, Local IPFS CID, a connected wallet, and Filebase. Publishing to iNaturalist works without them, but the proof fields will read *none*.
-- **Optional: the iNaturalist app** on the same phone, so finished observations open in the app instead of the browser.
-
-:::{admonition} Editor note
-:class: warning
-Add the Play track and version once MR !153 is merged, and whether the integration is on by default or behind an experimental toggle.
-:::
+- **Proofmode for Android with the iNaturalist integration:**
+  - [Official release](https://play.google.com/store/apps/details?id=org.witness.proofmode){target="_blank" rel="noopener"}: the stable version.
+  - [Open testing](https://play.google.com/apps/testing/org.witness.proofmode){target="_blank" rel="noopener"}: pre-release features, open to anyone who joins.
+  - [Internal testing](https://play.google.com/apps/internaltest/4700946198132073575){target="_blank" rel="noopener"}: the newest builds, available only to invited testers.
+- **An iNaturalist account:** You can [sign up for free](https://www.inaturalist.org/signup){target="_blank" rel="noopener"}.
+- **[The setup from Part 2](https://easierdata.org/updates/2026/2026-12-14-proofmode-location-attestations-tutorial#part-a-configure-proofmode){target="_blank" rel="noopener"}:** Location sharing, Location Protocol attestation with an auto-attest mode that includes on-chain, Local IPFS CID, a connected wallet, and Filebase. Publishing to iNaturalist works without them, but the proof fields will read *none*.
+- **Optional: the [iNaturalist Android app](https://play.google.com/store/apps/details?id=org.inaturalist.android){target="_blank" rel="noopener"}** on the same phone, so finished observations open in the app instead of the browser.
 
 ### Quick Mental Model: How a Capture Becomes an Observation
 
@@ -309,9 +307,4 @@ Not every observation needs that level of proof. The ones that do, like first si
 
 Proofmode moves that check to the moment of capture. The C2PA manifest records the photo's capture provenance as it's taken, the content hash fixes its integrity, and the signed Location Claim records where and when the observer says it was taken, in a form nobody can quietly change later. None of it depends on how convincing the image looks or on who happens to review it. Making that evidence a couple of taps away lets observers back up exactly the records that matter most. Every observation published this way carries its evidence from the moment it's posted. Once the community confirms it and it reaches GBIF, a scientist can trace its place, time, and image back to the original capture, instead of relying on the photo alone.
 
-## Up Next in Part 4
-
-:::{admonition} Editor note
-:class: warning
-Placeholder: either geo-indexer, or Proofmode for iOS with geo-notary. Add a short teaser once the topic is chosen.
-:::
+In the next post, I'll be discussing the indexer service that I built to make Location Claims discoverable across multiple blockchain networks.
